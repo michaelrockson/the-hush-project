@@ -12,7 +12,6 @@ type NoteFormat = {
   wordCount: number;
   caption: string;
   panelClassName: string;
-  tagClassName: string;
   ruleLines: RuleLine[];
   showsGrid?: boolean;
 };
@@ -23,7 +22,6 @@ const noteFormats: NoteFormat[] = [
     wordCount: 64,
     caption: "The main points, in a few lines",
     panelClassName: "bg-brand text-white",
-    tagClassName: "bg-white",
     ruleLines: [
       { width: "w-full", color: "bg-white" },
       { width: "w-2/3", color: "bg-white/50" },
@@ -35,7 +33,6 @@ const noteFormats: NoteFormat[] = [
     wordCount: 182,
     caption: "Summary, key points and takeaways",
     panelClassName: "bg-zinc-950 text-white",
-    tagClassName: "bg-brand",
     ruleLines: [
       { width: "w-1/3", color: "bg-brand" },
       { width: "w-full", color: "bg-white/80" },
@@ -49,7 +46,6 @@ const noteFormats: NoteFormat[] = [
     caption: "The full transcript, cleaned up",
     panelClassName:
       "bg-zinc-200 text-zinc-950 dark:bg-zinc-800 dark:text-white",
-    tagClassName: "bg-brand",
     showsGrid: true,
     ruleLines: [
       { width: "w-full", color: "bg-zinc-900 dark:bg-white" },
@@ -81,8 +77,7 @@ function NoteFormatCard({ format }: { format: NoteFormat }) {
         style={format.showsGrid ? gridBackground : undefined}
       >
         <div className="flex items-start justify-between">
-          <span className="flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] uppercase">
-            <span aria-hidden className={cn("size-1.5", format.tagClassName)} />
+          <span className="text-xs font-medium tracking-[0.12em] uppercase">
             {format.label}
           </span>
           <div
@@ -104,9 +99,7 @@ function NoteFormatCard({ format }: { format: NoteFormat }) {
       </div>
 
       <h3 className="mt-3 text-sm font-medium">{format.caption}</h3>
-      <p className="mt-2 text-sm text-muted-foreground">
-        {SAMPLE_VIDEO_TITLE}
-      </p>
+      <p className="mt-2 text-sm text-muted-foreground">{SAMPLE_VIDEO_TITLE}</p>
     </article>
   );
 }
