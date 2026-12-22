@@ -9,7 +9,7 @@ export const landingSectionIds = {
   whyItsFree: "why-its-free",
   searchPreview: "search-preview",
   buyCoffee: "buy-a-coffee",
-} as const
+} as const;
 
 export const landingLinks = {
   home: "/",
@@ -22,9 +22,9 @@ export const landingLinks = {
   privacy: "/privacy",
   terms: "/terms",
   contact: "/contact",
-} as const
+} as const;
 
 export function buildSearchHref(query: string): string {
-  const params = new URLSearchParams({ q: query })
-  return `${landingLinks.search}?${params.toString()}`
+  const params = new URLSearchParams({ q: query });
+  return `${landingLinks.search}?${params.toString()}`;
 }

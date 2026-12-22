@@ -1,11 +1,23 @@
-import Link from "next/link"
-import { landingLinks, landingSectionIds } from "@/features/landing/landing.links"
-import { LandingSection, SectionLead } from "@/features/landing/utils/components/LandingSection"
+import Link from "next/link";
+import {
+  landingLinks,
+  landingSectionIds,
+} from "@/features/landing/landing.links";
+import {
+  LandingSection,
+  SectionLead,
+} from "@/features/landing/utils/components/LandingSection";
 
 function CoffeeCard() {
   return (
-    <aside id={landingSectionIds.buyCoffee} className="scroll-mt-16 border bg-background">
-      <div aria-hidden className="flex aspect-2/1 items-center justify-center bg-brand text-white">
+    <aside
+      id={landingSectionIds.buyCoffee}
+      className="scroll-mt-16 border bg-background"
+    >
+      <div
+        aria-hidden
+        className="flex aspect-2/1 items-center justify-center bg-brand text-white"
+      >
         <svg
           viewBox="0 0 64 64"
           fill="none"
@@ -23,7 +35,8 @@ function CoffeeCard() {
       <div className="space-y-2 p-5">
         <h3 className="text-sm font-medium">Buy me a coffee.</h3>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          Pays for search and note-making. Keeps Hush free and quiet for everyone.
+          Pays for search and note-making. Keeps Hush free and quiet for
+          everyone.
         </p>
         <Link
           href={landingLinks.buyCoffee}
@@ -34,7 +47,7 @@ function CoffeeCard() {
         </Link>
       </div>
     </aside>
-  )
+  );
 }
 
 export function FounderNoteSection() {
@@ -43,22 +56,23 @@ export function FounderNoteSection() {
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div>
           <SectionLead lead="A note from the person who made this.">
-            I&apos;d open YouTube for one video and look up hours later, having watched
-            other people build the things I kept meaning to start. So I built the version
-            I wanted: search, answer, notes, done.
+            I&apos;d open YouTube for one video and look up hours later, having
+            watched other people build the things I kept meaning to start. So I
+            built the version I wanted: search, answer, notes, done.
           </SectionLead>
           <p className="mt-8 max-w-xl text-xs leading-relaxed text-muted-foreground">
-            Hush is free and staying that way. No ads, no ad tracking, no premium tier
-            waiting around the corner. We only count basic usage, never what you watch, to
-            keep Hush running. If it saves you an evening, a coffee keeps it running.
+            Hush is free and staying that way. No ads, no ad tracking, no
+            premium tier waiting around the corner. We only count basic usage,
+            never what you watch, to keep Hush running. If it saves you an
+            evening, a coffee keeps it running.
           </p>
-          <p className="mt-8 text-xs text-muted-foreground">Michael Rockson Coffie</p>
+          <p className="mt-8 text-xs text-muted-foreground">
+            Michael Rockson Coffie
+          </p>
         </div>
 
         <CoffeeCard />
       </div>
     </LandingSection>
-  )
+  );
 }
-
-

@@ -1,14 +1,17 @@
-import Link from "next/link"
-import { buttonVariants } from "@/components/ui/button"
-import { landingLinks, landingSectionIds } from "@/features/landing/landing.links"
-import { ColorThemeToggle } from "./ColorThemeToggle"
-import { HushLogo } from "./HushLogo"
+import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  landingLinks,
+  landingSectionIds,
+} from "@/features/landing/landing.links";
+import { ColorThemeToggle } from "./ColorThemeToggle";
+import { HushLogo } from "./HushLogo";
 
 const navigationLinks = [
   { label: "The loop", href: `#${landingSectionIds.loop}` },
   { label: "How it helps", href: `#${landingSectionIds.howItHelps}` },
   { label: "Why it's free", href: `#${landingSectionIds.whyItsFree}` },
-]
+];
 
 export function LandingNavBar() {
   return (
@@ -36,15 +39,12 @@ export function LandingNavBar() {
           >
             Sign in
           </Link>
-          <Link
-            href={landingLinks.signUp}
-            className={buttonVariants()}
-          >
+          <Link href={landingLinks.signUp} className={buttonVariants()}>
             Sign up with Google
             <span aria-hidden>›</span>
           </Link>
         </div>
       </div>
     </header>
-  )
+  );
 }

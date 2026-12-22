@@ -1,20 +1,30 @@
-import Link from "next/link"
-import { ChevronRight } from "lucide-react"
-import { buildSearchHref, landingSectionIds } from "@/features/landing/landing.links"
-import { ChevronLink, LandingSection, SectionLead } from "@/features/landing/utils/components/LandingSection"
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import {
+  buildSearchHref,
+  landingSectionIds,
+} from "@/features/landing/landing.links";
+import {
+  ChevronLink,
+  LandingSection,
+  SectionLead,
+} from "@/features/landing/utils/components/LandingSection";
 
-const SAMPLE_QUERY = "attention transformers"
+const SAMPLE_QUERY = "attention transformers";
 
 const matchBadges = {
-  best: { label: "Best match", className: "bg-brand-subtle text-brand-subtle-foreground" },
+  best: {
+    label: "Best match",
+    className: "bg-brand-subtle text-brand-subtle-foreground",
+  },
   related: { label: "Same topic", className: "bg-muted text-muted-foreground" },
-}
+};
 
 const sampleResults: {
-  title: string
-  match: keyof typeof matchBadges
-  channel: string
-  duration: string
+  title: string;
+  match: keyof typeof matchBadges;
+  channel: string;
+  duration: string;
 }[] = [
   {
     title: "Attention, step by step a visual explanation",
@@ -22,7 +32,12 @@ const sampleResults: {
     channel: "Primer Lab",
     duration: "26:14",
   },
-  { title: "Why queries, keys and values?", match: "best", channel: "Mira Okafor", duration: "12:08" },
+  {
+    title: "Why queries, keys and values?",
+    match: "best",
+    channel: "Mira Okafor",
+    duration: "12:08",
+  },
   {
     title: "Lecture 9: Attention and transformers",
     match: "related",
@@ -35,15 +50,22 @@ const sampleResults: {
     channel: "Small Models Club",
     duration: "19:47",
   },
-]
+];
 
-const excludedFeedItems = ["Shorts", "autoplay", "up next", "trending", "comments"]
+const excludedFeedItems = [
+  "Shorts",
+  "autoplay",
+  "up next",
+  "trending",
+  "comments",
+];
 
 export function PreviewSection() {
   return (
-    <LandingSection id={landingSectionIds.searchPreview} >
+    <LandingSection id={landingSectionIds.searchPreview}>
       <SectionLead lead="What a search looks like here." className="max-w-3xl">
-        The videos that answer you, a few more on the same topic, and that&apos;s it.
+        The videos that answer you, a few more on the same topic, and
+        that&apos;s it.
       </SectionLead>
       <ChevronLink href={buildSearchHref(SAMPLE_QUERY)} className="mt-6">
         Try a search
@@ -68,7 +90,10 @@ export function PreviewSection() {
               <span className="hidden text-muted-foreground tabular-nums md:block">
                 {result.duration}
               </span>
-              <ChevronRight aria-hidden className="size-3.5 text-muted-foreground" />
+              <ChevronRight
+                aria-hidden
+                className="size-3.5 text-muted-foreground"
+              />
             </Link>
           </li>
         ))}
@@ -82,6 +107,5 @@ export function PreviewSection() {
         .
       </p>
     </LandingSection>
-  )
+  );
 }
-

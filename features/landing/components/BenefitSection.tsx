@@ -1,18 +1,21 @@
-import { cn } from "@/lib/utils"
-import { landingSectionIds } from "@/features/landing/landing.links"
-import { LandingSection, SectionLead } from "@/features/landing/utils/components/LandingSection"
+import { cn } from "@/lib/utils";
+import { landingSectionIds } from "@/features/landing/landing.links";
+import {
+  LandingSection,
+  SectionLead,
+} from "@/features/landing/utils/components/LandingSection";
 
-type RuleLine = { width: string; color: string }
+type RuleLine = { width: string; color: string };
 
 type NoteFormat = {
-  label: string
-  wordCount: number
-  caption: string
-  panelClassName: string
-  tagClassName: string
-  ruleLines: RuleLine[]
-  showsGrid?: boolean
-}
+  label: string;
+  wordCount: number;
+  caption: string;
+  panelClassName: string;
+  tagClassName: string;
+  ruleLines: RuleLine[];
+  showsGrid?: boolean;
+};
 
 const noteFormats: NoteFormat[] = [
   {
@@ -44,7 +47,8 @@ const noteFormats: NoteFormat[] = [
     label: "Doc",
     wordCount: 3940,
     caption: "The full transcript, cleaned up",
-    panelClassName: "bg-zinc-200 text-zinc-950 dark:bg-zinc-800 dark:text-white",
+    panelClassName:
+      "bg-zinc-200 text-zinc-950 dark:bg-zinc-800 dark:text-white",
     tagClassName: "bg-brand",
     showsGrid: true,
     ruleLines: [
@@ -56,21 +60,24 @@ const noteFormats: NoteFormat[] = [
       { width: "w-2/3", color: "bg-zinc-500" },
     ],
   },
-]
+];
 
-const SAMPLE_VIDEO_TITLE = "Attention, step by step"
+const SAMPLE_VIDEO_TITLE = "Attention, step by step";
 
 const gridBackground: React.CSSProperties = {
   backgroundImage:
     "linear-gradient(to right, rgb(0 0 0 / 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgb(0 0 0 / 0.06) 1px, transparent 1px)",
   backgroundSize: "16px 16px",
-}
+};
 
 function NoteFormatCard({ format }: { format: NoteFormat }) {
   return (
     <article>
       <div
-        className={cn("flex aspect-8/5 flex-col justify-between p-4", format.panelClassName)}
+        className={cn(
+          "flex aspect-8/5 flex-col justify-between p-4",
+          format.panelClassName,
+        )}
         style={format.showsGrid ? gridBackground : undefined}
       >
         <div className="flex items-start justify-between">
@@ -78,9 +85,15 @@ function NoteFormatCard({ format }: { format: NoteFormat }) {
             <span aria-hidden className={cn("size-1.5", format.tagClassName)} />
             {format.label}
           </span>
-          <div aria-hidden className="flex w-2/5 flex-col items-end gap-1.5 pt-2">
+          <div
+            aria-hidden
+            className="flex w-2/5 flex-col items-end gap-1.5 pt-2"
+          >
             {format.ruleLines.map((line, index) => (
-              <span key={index} className={cn("h-0.75", line.width, line.color)} />
+              <span
+                key={index}
+                className={cn("h-0.75", line.width, line.color)}
+              />
             ))}
           </div>
         </div>
@@ -91,19 +104,20 @@ function NoteFormatCard({ format }: { format: NoteFormat }) {
       </div>
 
       <h3 className="mt-3 text-xs font-medium">{format.caption}</h3>
-      <p className="mt-2 text-[0.6875rem] text-muted-foreground">{SAMPLE_VIDEO_TITLE}</p>
+      <p className="mt-2 text-[0.6875rem] text-muted-foreground">
+        {SAMPLE_VIDEO_TITLE}
+      </p>
     </article>
-  )
+  );
 }
-
 
 export function BenefitSection() {
   return (
     <LandingSection id={landingSectionIds.howItHelps}>
       <SectionLead lead="Hush keeps the useful part of YouTube.">
-        Search for what you need and watch the part that matters. No feed, no autoplay,
-        nothing lined up to start the next video. When a video is worth keeping, pick a
-        format and Hush writes it up:
+        Search for what you need and watch the part that matters. No feed, no
+        autoplay, nothing lined up to start the next video. When a video is
+        worth keeping, pick a format and Hush writes it up:
       </SectionLead>
 
       <ul className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6">
@@ -114,6 +128,5 @@ export function BenefitSection() {
         ))}
       </ul>
     </LandingSection>
-  )
+  );
 }
-

@@ -1,7 +1,10 @@
-import Image from "next/image"
-import { ArrowRight, RotateCw } from "lucide-react"
-import { landingSectionIds } from "@/features/landing/landing.links"
-import { LandingSection, SectionLead } from "@/features/landing/utils/components/LandingSection"
+import Image from "next/image";
+import { ArrowRight, RotateCw } from "lucide-react";
+import { landingSectionIds } from "@/features/landing/landing.links";
+import {
+  LandingSection,
+  SectionLead,
+} from "@/features/landing/utils/components/LandingSection";
 
 const loopSteps = [
   { title: "Open YouTube", aside: "“Just for a few minutes.”" },
@@ -10,18 +13,19 @@ const loopSteps = [
   { title: "The evening's gone", aside: "“Where did the time go?”" },
   { title: "The promise", aside: "“Tomorrow will be different.”" },
   { title: "Repeat", aside: "The same conversation, next night." },
-]
+];
 
 function formatStepNumber(position: number): string {
-  return String(position).padStart(2, "0")
+  return String(position).padStart(2, "0");
 }
 
 export function ProblemSection() {
   return (
-    <LandingSection id={landingSectionIds.loop} >
+    <LandingSection id={landingSectionIds.loop}>
       <SectionLead lead="It starts with one video.">
-        You meant to watch something quick. Then a recommendation, then another, and
-        the evening is gone. You don&apos;t even remember most of what you watched.
+        You meant to watch something quick. Then a recommendation, then another,
+        and the evening is gone. You don&apos;t even remember most of what you
+        watched.
       </SectionLead>
 
       <div className="mt-14 grid items-center gap-10 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -36,8 +40,8 @@ export function ProblemSection() {
 
         <ol className="text-xs">
           {loopSteps.map((step, index) => {
-            const isLastStep = index === loopSteps.length - 1
-            const StepIcon = isLastStep ? RotateCw : ArrowRight
+            const isLastStep = index === loopSteps.length - 1;
+            const StepIcon = isLastStep ? RotateCw : ArrowRight;
 
             return (
               <li
@@ -48,13 +52,15 @@ export function ProblemSection() {
                   {formatStepNumber(index + 1)}
                 </span>
                 <span className="font-medium">{step.title}</span>
-                <span className="hidden text-muted-foreground sm:block">{step.aside}</span>
+                <span className="hidden text-muted-foreground sm:block">
+                  {step.aside}
+                </span>
                 <StepIcon aria-hidden className="size-3.5 text-brand" />
               </li>
-            )
+            );
           })}
         </ol>
       </div>
     </LandingSection>
-  )
+  );
 }

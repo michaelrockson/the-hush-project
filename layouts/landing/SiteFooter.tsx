@@ -1,6 +1,6 @@
-import Link from "next/link"
-import { landingLinks } from "@/features/landing/landing.links"
-import { HushLogo } from "./HushLogo"
+import Link from "next/link";
+import { landingLinks } from "@/features/landing/landing.links";
+import { HushLogo } from "./HushLogo";
 
 const footerLinkGroups = [
   {
@@ -19,7 +19,7 @@ const footerLinkGroups = [
       { label: "Contact", href: landingLinks.contact },
     ],
   },
-]
+];
 
 export function SiteFooter() {
   return (
@@ -35,7 +35,11 @@ export function SiteFooter() {
         </div>
 
         {footerLinkGroups.map((group) => (
-          <nav key={group.heading} aria-label={group.heading} className="space-y-3">
+          <nav
+            key={group.heading}
+            aria-label={group.heading}
+            className="space-y-3"
+          >
             <h2 className="text-[0.6875rem] font-medium">{group.heading}</h2>
             <ul className="space-y-2">
               {group.links.map((link) => (
@@ -58,5 +62,5 @@ export function SiteFooter() {
         <p>Made quietly.</p>
       </div>
     </footer>
-  )
+  );
 }
