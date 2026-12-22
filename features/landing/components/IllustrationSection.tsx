@@ -22,7 +22,7 @@ const tiles = [
   {
     title: "Keep it. Close the tab.",
     description:
-      "One click turns a video into a note, a report or a doc. Copy it, close the tab.",
+      "Turn a video into a note, a report or a doc you can use. Copy it, close the tab.",
     linkLabel: "Make a note",
     href: landingLinks.makeNote,
     illustrationSrc: "/illustrations/svg/tile-note.svg",

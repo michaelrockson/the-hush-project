@@ -6,12 +6,21 @@ import {
 } from "@/features/landing/utils/components/LandingSection";
 
 const loopSteps = [
-  { title: "Open YouTube", aside: "“Just for a few minutes.”" },
-  { title: "One video becomes six", aside: "Recommendations do the deciding." },
-  { title: "Plans slide", aside: "The thing you meant to do waits." },
-  { title: "The day's gone", aside: "“Where did the time go?”" },
-  { title: "The promise", aside: "“Tomorrow will be different.”" },
-  { title: "Repeat", aside: "The same conversation, next night." },
+  { title: "You open YouTube", aside: "“Just for a few minutes.”" },
+  {
+    title: "You watch one more video",
+    aside: "“This one looks interesting too.”",
+  },
+  {
+    title: "You lose track of time",
+    aside: "“Wait, how long have I been here.”",
+  },
+  { title: "You put off your plans", aside: "“I'll get to it in a minute.”" },
+  {
+    title: "Your day's gone",
+    aside: "“I didn't even mean to spend this long.”",
+  },
+  { title: "You do it again", aside: "“Tomorrow, I'll be more productive.”" },
 ];
 
 function formatStepNumber(position: number): string {
@@ -21,10 +30,10 @@ function formatStepNumber(position: number): string {
 export function ProblemSection() {
   return (
     <LandingSection id={landingSectionIds.loop}>
-      <SectionLead lead="It starts with one video.">
-        You meant to watch something quick. Then a recommendation, then another,
-        and the evening is gone. You don&apos;t even remember most of what you
-        watched.
+      <SectionLead lead="Where did your time go?">
+        You came to watch one video. You found what you needed. Then one video
+        led to another, and before long, your time was gone. You barely remember
+        what you watched by the end.
       </SectionLead>
 
       <ol className="mt-14 overflow-hidden rounded-xl border bg-card text-sm text-card-foreground shadow-xs">

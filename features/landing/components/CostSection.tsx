@@ -30,10 +30,11 @@ export function CostSection() {
   return (
     <LandingSection flush>
       <div className="px-6 py-20 lg:px-10">
-        <SectionLead lead="It's not the watching. It's what gets pushed aside.">
-          The course you meant to start. The project, the run, the book, the
-          people. Hours go to watching others build and explore while your own
-          plans wait.
+        <SectionLead lead="It's not the watching. It's what you don't get around to.">
+          The course you meant to start. The project you've been putting off.
+          The run, the book, the people you've been meaning to see. You spend
+          hours watching other people do the things you've been meaning to do
+          yourself.
         </SectionLead>
         <div className="mt-6 flex gap-5">
           <ChevronLink href={`#${landingSectionIds.howItHelps}`}>

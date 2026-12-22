@@ -119,7 +119,6 @@ export function SiteFooter() {
             ))}
           </ul>
         </div>
-
       </div>
     </footer>
   );
