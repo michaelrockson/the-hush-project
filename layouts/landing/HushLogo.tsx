@@ -1,17 +1,17 @@
-import Image from "next/image"
-import Link from "next/link"
-import { cn } from "@/lib/utils"
-import { landingLinks } from "@/features/landing/landing.links"
+import Image from "next/image";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { landingLinks } from "@/features/landing/landing.links";
 
-const LOGO_ASPECT_RATIO = 2555 / 730
+const LOGO_ASPECT_RATIO = 2555 / 730;
 
 type HushLogoProps = {
-  height?: number
-  className?: string
-}
+  height?: number;
+  className?: string;
+};
 
 export function HushLogo({ height = 18, className }: HushLogoProps) {
-  const width = Math.round(height * LOGO_ASPECT_RATIO)
+  const width = Math.round(height * LOGO_ASPECT_RATIO);
 
   return (
     <Link
@@ -34,5 +34,5 @@ export function HushLogo({ height = 18, className }: HushLogoProps) {
         className="hidden dark:block"
       />
     </Link>
-  )
+  );
 }

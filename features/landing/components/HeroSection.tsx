@@ -1,7 +1,7 @@
-import { Search } from "lucide-react"
-import { landingLinks } from "@/features/landing/landing.links"
+import { Search } from "lucide-react";
+import { landingLinks } from "@/features/landing/landing.links";
 
-const promiseClassName = "underline decoration-brand underline-offset-4"
+const promiseClassName = "underline decoration-brand underline-offset-4";
 
 function QuietSearchForm() {
   return (
@@ -27,9 +27,8 @@ function QuietSearchForm() {
         <span aria-hidden>›</span>
       </button>
     </form>
-  )
+  );
 }
-
 
 export function HeroSection() {
   return (
@@ -38,15 +37,18 @@ export function HeroSection() {
         All of YouTube.
         <br />
         None of the{" "}
-        <span className="line-through decoration-brand decoration-3px">noise</span>.
+        <span className="line-through decoration-brand decoration-3px">
+          noise
+        </span>
+        .
       </h1>
 
       <div className="mt-8 max-w-xl space-y-5 text-sm leading-relaxed text-muted-foreground">
         <p>
-          Hush is a quieter way to use YouTube. It finds the videos that answer your
-          question, plus a few good ones on the same topic. When one is worth keeping,
-          one click turns it into a note. No recommendations pulling you into “just
-          one more”.
+          Hush is a quieter way to use YouTube. It finds the videos that answer
+          your question, plus a few good ones on the same topic. When one is
+          worth keeping, one click turns it into a note. No recommendations
+          pulling you into “just one more”.
         </p>
         <p className="text-foreground">
           Free. Sign up with your Google account.{" "}
@@ -57,6 +59,5 @@ export function HeroSection() {
 
       <QuietSearchForm />
     </section>
-  )
+  );
 }
-

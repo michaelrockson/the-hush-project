@@ -81,15 +81,15 @@ A step-by-step series that gets a development environment running.
 
 3. Fill in these values in `.env.local`:
 
-   | Name | What it's for |
-   | --- | --- |
-   | `YOUTUBE_API_KEY` | Search and video details |
-   | `GEMINI_API_KEY` | Making notes, reports and docs |
-   | `AUTH_SECRET` | Signs sign-in sessions. Generate one with `npx auth secret`. |
-   | `AUTH_GOOGLE_ID` | Google OAuth client ID |
-   | `AUTH_GOOGLE_SECRET` | Google OAuth client secret |
-   | `DATABASE_URL` | Postgres connection string, used for users and history |
-   | `DEMO_MODE` | Set to `true` to use saved results when a live call fails |
+   | Name                 | What it's for                                                |
+   | -------------------- | ------------------------------------------------------------ |
+   | `YOUTUBE_API_KEY`    | Search and video details                                     |
+   | `GEMINI_API_KEY`     | Making notes, reports and docs                               |
+   | `AUTH_SECRET`        | Signs sign-in sessions. Generate one with `npx auth secret`. |
+   | `AUTH_GOOGLE_ID`     | Google OAuth client ID                                       |
+   | `AUTH_GOOGLE_SECRET` | Google OAuth client secret                                   |
+   | `DATABASE_URL`       | Postgres connection string, used for users and history       |
+   | `DEMO_MODE`          | Set to `true` to use saved results when a live call fails    |
 
 4. Start the development server:
 

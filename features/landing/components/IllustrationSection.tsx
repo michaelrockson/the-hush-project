@@ -1,11 +1,12 @@
-import Image from "next/image"
-import { landingLinks } from "@/features/landing/landing.links"
-import { ChevronLink } from "@/features/landing/utils/components/LandingSection"
+import Image from "next/image";
+import { landingLinks } from "@/features/landing/landing.links";
+import { ChevronLink } from "@/features/landing/utils/components/LandingSection";
 
 const tiles = [
   {
     title: "Find what you came for.",
-    description: "Results match what you searched for, not what keeps you watching.",
+    description:
+      "Results match what you searched for, not what keeps you watching.",
     linkLabel: "Search quietly",
     href: landingLinks.search,
     illustrationSrc: "/illustrations/svg/tile-search.svg",
@@ -34,35 +35,39 @@ const tiles = [
     href: landingLinks.buyCoffee,
     illustrationSrc: "/illustrations/svg/tile-coffee.svg",
   },
-]
+];
 
 export function IllustrationSection() {
   return (
     <section aria-label="What Hush does" className="border-b">
       <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
-        {tiles.map(({ title, description, linkLabel, href, illustrationSrc }) => (
-          <li
-            key={title}
-            className="flex flex-col border-b last:border-b-0 sm:odd:border-r lg:border-r lg:border-b-0 lg:last:border-r-0"
-          >
-            <Image
-              src={illustrationSrc}
-              alt=""
-              width={300}
-              height={260}
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              className="h-auto w-full"
-            />
-            <div className="flex flex-1 flex-col gap-2 px-6 pt-6 pb-8">
-              <h3 className="text-sm font-medium">{title}</h3>
-              <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
-              <ChevronLink href={href} className="mt-auto pt-8">
-                {linkLabel}
-              </ChevronLink>
-            </div>
-          </li>
-        ))}
+        {tiles.map(
+          ({ title, description, linkLabel, href, illustrationSrc }) => (
+            <li
+              key={title}
+              className="flex flex-col border-b last:border-b-0 sm:odd:border-r lg:border-r lg:border-b-0 lg:last:border-r-0"
+            >
+              <Image
+                src={illustrationSrc}
+                alt=""
+                width={300}
+                height={260}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="h-auto w-full"
+              />
+              <div className="flex flex-1 flex-col gap-2 px-6 pt-6 pb-8">
+                <h3 className="text-sm font-medium">{title}</h3>
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  {description}
+                </p>
+                <ChevronLink href={href} className="mt-auto pt-8">
+                  {linkLabel}
+                </ChevronLink>
+              </div>
+            </li>
+          ),
+        )}
       </ul>
     </section>
-  )
+  );
 }

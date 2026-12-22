@@ -1,14 +1,18 @@
-"use client"
+"use client";
 
-import { Moon, Sun } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { applyColorTheme, getActiveColorTheme, saveColorTheme } from "@/lib/colorTheme"
+import { Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  applyColorTheme,
+  getActiveColorTheme,
+  saveColorTheme,
+} from "@/lib/colorTheme";
 
 export function ColorThemeToggle() {
   function toggleColorTheme() {
-    const nextTheme = getActiveColorTheme() === "dark" ? "light" : "dark"
-    applyColorTheme(nextTheme)
-    saveColorTheme(nextTheme)
+    const nextTheme = getActiveColorTheme() === "dark" ? "light" : "dark";
+    applyColorTheme(nextTheme);
+    saveColorTheme(nextTheme);
   }
 
   return (
@@ -22,5 +26,5 @@ export function ColorThemeToggle() {
       <Moon aria-hidden className="dark:hidden" />
       <Sun aria-hidden className="hidden dark:block" />
     </Button>
-  )
+  );
 }

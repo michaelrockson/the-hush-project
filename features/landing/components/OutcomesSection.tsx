@@ -1,9 +1,13 @@
-import { LandingSection, SectionLead } from "@/features/landing/utils/components/LandingSection"
+import {
+  LandingSection,
+  SectionLead,
+} from "@/features/landing/utils/components/LandingSection";
 
 const outcomes = [
   {
     title: "You decide when to stop.",
-    description: "The video ends and nothing starts. No countdown, no “up next”.",
+    description:
+      "The video ends and nothing starts. No countdown, no “up next”.",
   },
   {
     title: "Take what you learned with you.",
@@ -19,13 +23,14 @@ const outcomes = [
     title: "You can still enjoy YouTube.",
     description: "Hush isn't against videos. It's for watching on your terms.",
   },
-]
+];
 
 export function OutcomesSection() {
   return (
     <LandingSection>
       <SectionLead lead="What changes.">
-        Not overnight, and not by willpower alone. Just fewer evenings that disappear.
+        Not overnight, and not by willpower alone. Just fewer evenings that
+        disappear.
       </SectionLead>
 
       <ul className="mt-12 grid border sm:grid-cols-2">
@@ -45,5 +50,5 @@ export function OutcomesSection() {
         ))}
       </ul>
     </LandingSection>
-  )
+  );
 }

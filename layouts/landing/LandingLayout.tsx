@@ -1,10 +1,10 @@
-import { AnnouncementBar } from "./AnnouncementBar"
-import { SiteFooter } from "./SiteFooter"
-import { LandingNavBar } from "./LandingNavBar"
+import { AnnouncementBar } from "./AnnouncementBar";
+import { SiteFooter } from "./SiteFooter";
+import { LandingNavBar } from "./LandingNavBar";
 
 type LandingLayoutProps = {
-  children: React.ReactNode
-}
+  children: React.ReactNode;
+};
 
 export function LandingLayout({ children }: LandingLayoutProps) {
   return (
@@ -16,5 +16,5 @@ export function LandingLayout({ children }: LandingLayoutProps) {
         <SiteFooter />
       </div>
     </div>
-  )
+  );
 }
