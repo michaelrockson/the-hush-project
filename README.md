@@ -1,82 +1,205 @@
-# Marketing Sites Monorepo
+# Hush
 
-A monorepo housing the marketing and SaaS landing pages for multiple software projects. Each site is a fully self-contained Next.js app — no shared packages, no cross-app imports. Anything a site needs (components, config, utils) lives inside that site's own folder. Consistency across sites comes from following the same internal structure, not from a shared dependency.
+**All of YouTube. None of the noise.**
 
-## Structure
+Hush is a quieter way to use YouTube. You search for a topic and get the
+videos that answer it, plus a few more on the same subject. There's no feed,
+no Shorts and no autoplay. When a video is worth keeping, one click turns it
+into a note, a report or a doc that you can copy or download. Hush never stores
+it.
 
-```
-.
-├── apps/
-│   ├── project-one/
-│   │   ├── app/                 # Next.js App Router pages
-│   │   ├── modules/              # Scoped, self-contained feature folders (hero, pricing, nav, footer, etc.)
-│   │   ├── config/                # This app's own eslint/tailwind/ts config
-│   │   ├── public/
-│   │   └── package.json
-│   ├── project-two/
-│   │   └── ...same shape...
-│   └── project-three/
-│       └── ...same shape...
-├── package.json                  # Root workspace manifest only (no shared runtime code)
-├── turbo.json                    # (or nx.json / pnpm-workspace.yaml) — orchestration only
-└── README.md
-```
+Hush is a portfolio project: a design and engineering demo, not a product for
+real users. It runs on free API limits and sample data, and it is not affiliated
+with YouTube or Google.
 
-Each app under `apps/` is built, versioned, and deployed independently. There is no `packages/` directory and no shared runtime code — a change inside one app can never ripple into another. The root only orchestrates (install, build, dev scripts across apps); it holds no code of its own.
-
-### Inside each app: modular, scoped folders
-
-Rather than pulling shared UI/config from elsewhere, each app organizes its own code into small, self-contained modules under `modules/` — one folder per section or concern (e.g. `modules/hero/`, `modules/pricing/`, `modules/nav/`), each owning its own component, styles, and types. Nothing is imported across module boundaries except through each module's own public entry point (`index.ts`).
-
-## Tech Stack
-
-- **Framework:** Next.js (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **Monorepo tooling:** Turborepo (or Nx / pnpm workspaces — pick one)
-- **Package manager:** pnpm
-- **Deployment:** Vercel (one project per app)
+**Designs:** [Hush designs canvas](#). It covers the brand, landing page,
+sign-up, app, admin and a clickable prototype, in light and dark mode.
 
 ## Getting Started
 
-```bash
-# Install dependencies for all apps and packages
-pnpm install
+These instructions will get you a copy of the project up and running on your
+local machine for development and testing purposes. See [Deployment](#deployment)
+for notes on how to deploy the project on a live system.
 
-# Run a specific site locally
-pnpm --filter project-one dev
+### How it works
 
-# Run all sites in parallel
-pnpm dev
+```text
+Browser ──► Hush (Next.js) ──┬──► YouTube Data API   search, views, likes, length
+                             ├──► Database           users, history, counts
+                             └──► Gemini API         only when someone clicks "Make note"
 ```
 
-Each app runs on its own port during local development; check each app's `package.json` for its assigned dev script/port.
+- **Search:** The server calls YouTube's `search.list`, then `videos.list` for
+  views, likes and length. Length is used to leave out Shorts. "More on this
+  topic" comes from a second topic search, because YouTube removed its
+  related-videos lookup in 2023.
+- **Make notes:** The server sends Gemini the public YouTube link and the chosen
+  format (Note, Report or Doc). Gemini watches and listens to the video and
+  writes the result in one call. The text streams to the browser and is never
+  saved.
+- **History:** Each video someone opens is saved to their own history, which
+  they can clear.
 
-## Adding a New Marketing Site
+API keys stay on the server. The browser only talks to Hush.
 
-1. Scaffold a new, standalone Next.js app inside `apps/<project-name>` — do not derive it from a shared template package; copy only what you need and make it local to the app.
-2. Set up its own `config/` (ESLint, TypeScript, Tailwind) inside the app. Don't reference config from another app or a shared location.
-3. Build out its `modules/` folder with scoped, self-contained sections (hero, pricing, footer, etc.), each owning its own component and styles.
-4. Register the new app in the root workspace manifest so orchestration scripts (`pnpm dev`, `pnpm build`) pick it up — this is orchestration only, not shared code.
-5. Add its build/deploy target on Vercel (or your host of choice), pointing the root directory to `apps/<project-name>`.
+### Prerequisites
 
-## Conventions
+What you need before you install:
 
-- No shared packages, no cross-app imports. Each app under `apps/<project-name>` owns everything it needs: components, config, utils, copy.
-- Inside an app, organize by scoped modules (`modules/<section>/`) rather than one flat `components/` folder — each module is a self-contained unit with its own files, not spread across the app.
-- Environment variables are scoped per app (`apps/<project-name>/.env.local`). No repo-wide `.env` shared across sites.
-- Each app deploys, versions, and can be deleted independently — changing or removing one site never affects another.
+- Node.js (a current LTS version) and npm
+- A Google Cloud project with:
+  - YouTube Data API v3 enabled, and an API key for it
+  - An OAuth client ID (web application) for Google sign-in, with
+    `http://localhost:3000/api/auth/callback/google` as a redirect URI
+- A Gemini API key from Google AI Studio
+- A Postgres database. A free Neon or Supabase database works.
+
+Verify your Node.js and npm installations:
+
+```bash
+node --version
+npm --version
+```
+
+### Installing
+
+A step-by-step series that gets a development environment running.
+
+1. Clone the repository and install dependencies:
+
+   ```bash
+   git clone <your-repo-url> hush
+   cd hush
+   npm install
+   ```
+
+2. Copy the example environment file:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. Fill in these values in `.env.local`:
+
+   | Name | What it's for |
+   | --- | --- |
+   | `YOUTUBE_API_KEY` | Search and video details |
+   | `GEMINI_API_KEY` | Making notes, reports and docs |
+   | `AUTH_SECRET` | Signs sign-in sessions. Generate one with `npx auth secret`. |
+   | `AUTH_GOOGLE_ID` | Google OAuth client ID |
+   | `AUTH_GOOGLE_SECRET` | Google OAuth client secret |
+   | `DATABASE_URL` | Postgres connection string, used for users and history |
+   | `DEMO_MODE` | Set to `true` to use saved results when a live call fails |
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000), sign in with Google and
+   search for something. For example:
+
+   ```text
+   attention in transformers
+   ```
+
+You should see best matches and "More on this topic". Open a video, pick Note,
+Report or Doc, and click once to make a note.
+
+## Running the tests
+
+Tests live in `tests/`, alongside the server modules they cover:
+
+```bash
+npm test
+```
+
+### Break down into end to end tests
+
+The service tests check each module's logic, for example:
+
+- That search leaves out Shorts
+- That "Make note" is only offered for public videos
+- That notes are never written to the database
+
+The repository tests check reads and writes to the database:
+
+- `tests/modules/search/search.service.test.ts`
+- `tests/modules/notes/notes.service.test.ts`
+- `tests/modules/history/history.repository.test.ts`
+
+### And coding style tests
+
+Linting checks the code against the project's ESLint and TypeScript rules:
+
+```bash
+npm run lint
+```
 
 ## Deployment
 
-Each app in `apps/` is deployed as its own project on the hosting platform, with its root directory set to `apps/<project-name>`. Since there's no shared package layer, a deploy is triggered only by changes inside that specific app's folder — never by changes elsewhere in the repo.
+Hush is built to run on Vercel. Notes for deploying it on a live system:
 
-## Scripts
+- **Environment variables:** Add every variable from `.env.local` in your Vercel
+  project settings. Never commit `.env.local`.
+- **Google sign-in:** Add your live URL's callback,
+  `https://<your-domain>/api/auth/callback/google`, to the OAuth client's
+  redirect URIs.
+- **Turn on demo mode:** Free API limits run out. With `DEMO_MODE=true`, a few
+  showcase searches saved as JSON in the repo stand in when a live call fails
+  or the day's limit is used up. They're shown with a "Sample result" label.
+- **Stream notes:** Gemini can take a while on long videos. Streaming avoids
+  serverless time limits. Check the function duration limit on your Vercel plan.
+- **Know the limits:** These were checked in December 2026, so check the current
+  YouTube quota and Gemini video docs:
+  - YouTube's `search.list` allows 100 calls a day by default. Each Hush search
+    uses 2, so about 50 searches a day.
+  - Gemini's free tier allows 8 hours of YouTube video a day.
+  - Gemini only reads public videos.
+- **Keep it legal:** Keep the "Not affiliated with YouTube or Google" line.
+  Don't use YouTube's logo or play-button shapes, and don't modify the embedded
+  player.
 
-| Command | Description |
-|---|---|
-| `pnpm dev` | Run all apps in development mode |
-| `pnpm build` | Build all apps |
-| `pnpm lint` | Lint all apps and packages |
-| `pnpm --filter <name> dev` | Run a single app |
-| `pnpm --filter <name> build` | Build a single app |
+## Built With
+
+- [Next.js](https://nextjs.org/) - The web framework, for both the pages and the server
+- [shadcn/ui](https://ui.shadcn.com/) - UI components, with Tailwind CSS
+- [Geist](https://vercel.com/font) - The typeface
+- [Auth.js](https://authjs.dev/) - Sign in with Google
+- [YouTube Data API v3](https://developers.google.com/youtube/v3) - Search and video details
+- [Gemini API](https://ai.google.dev/) - Turns videos into notes, reports and docs
+- [Postgres](https://www.postgresql.org/) - Users and history
+- [Vercel](https://vercel.com/) - Hosting
+
+## Contributing
+
+Hush is a personal portfolio project, so it isn't looking for contributions.
+Issues and suggestions are welcome. If that changes, see `CONTRIBUTING.md` for
+the code of conduct and the process for submitting pull requests.
+
+## Versioning
+
+We use Semantic Versioning for versioning. For the versions available, see the
+[tags on this repository](<your-repo-url>/tags).
+
+## Authors
+
+- Michael Rockson Coffie - Design and development
+
+See also the list of [contributors](<your-repo-url>/contributors) who
+participated in this project.
+
+## License
+
+This project is licensed under the [LICENSE NAME](LICENSE.md) - see
+[LICENSE.md](LICENSE.md) for details.
+
+## Acknowledgments
+
+- README template by Billie Thompson (PurpleBooth)
+- UI components from shadcn/ui, and the Geist typeface from Vercel
+- Inspiration: everyone who opened YouTube for one video and looked up hours later
+- Hush is free. If it saves you an evening, buy me a coffee
+
+> Not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.
