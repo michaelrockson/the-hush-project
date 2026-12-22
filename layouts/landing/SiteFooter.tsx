@@ -10,7 +10,6 @@ const footerLinkGroups: { heading: string; links: FooterLink[] }[] = [
       { label: "Search", href: landingLinks.search },
       { label: "Make notes", href: landingLinks.makeNote },
       { label: "History", href: landingLinks.history },
-      { label: "Buy me a coffee", href: landingLinks.buyCoffee },
     ],
   },
   {
@@ -25,7 +24,6 @@ const footerLinkGroups: { heading: string; links: FooterLink[] }[] = [
     heading: "Project",
     links: [
       { label: "Case study", href: landingLinks.caseStudy },
-      { label: "Design canvas", href: landingLinks.designCanvas },
       { label: "GitHub", href: landingLinks.github },
     ],
   },
@@ -42,7 +40,7 @@ const footerLinkGroups: { heading: string; links: FooterLink[] }[] = [
     links: [
       { label: "Send feedback", href: landingLinks.feedback },
       { label: "Report a problem", href: landingLinks.reportProblem },
-      { label: "hello@[your domain]", href: landingLinks.contactEmail },
+      { label: "coffiecodes@gmail.com", href: landingLinks.contactEmail },
     ],
   },
 ];
@@ -96,7 +94,7 @@ export function SiteFooter() {
 
         <div className="mt-10 flex flex-wrap items-start justify-between gap-6 border-t border-brand-foreground/20 pt-6">
           <div className="space-y-2">
-            <p className="text-base font-medium">
+            <p className="text-sm text-brand-foreground/85">
               A portfolio project by Michael Rockson Coffie.
             </p>
             <p className="text-sm text-brand-foreground/85">
