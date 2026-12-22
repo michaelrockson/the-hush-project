@@ -45,13 +45,17 @@ export function HeroSection() {
 
       <div className="mt-8 max-w-xl space-y-5 text-base leading-relaxed text-muted-foreground">
         <p>
-          Hush give you a focused place to watch YouTube videos without getting pulled into unrelated content. Keep useful videos as notes and spend less time watching things you never intended to.
+          Hush give you a focused place to watch YouTube videos without getting
+          pulled into unrelated content. Keep useful videos as notes and spend
+          less time watching things you never intended to.
         </p>
         <p className="text-foreground">
           {/* Sign up with your Google account.{" "} */}
           <span className={promiseClassName}>No Shorts.</span>{" "}
           <span className={promiseClassName}>No autoplay.</span>{" "}
-          <span className={promiseClassName}>Just the videos you came to watch.</span>
+          <span className={promiseClassName}>
+            Just the videos you came to watch.
+          </span>
         </p>
       </div>
 

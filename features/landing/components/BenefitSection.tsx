@@ -108,9 +108,9 @@ export function BenefitSection() {
   return (
     <LandingSection id={landingSectionIds.howItHelps}>
       <SectionLead lead="Hush keeps the useful parts of YouTube.">
-        Search for the video you came for and watch without feeds pulling you elsewhere. No
-        autoplay and nothing unrelated to sway your attention. When a video is
-        worth keeping, turn it into a note, reprt or document:
+        Search for the video you came for and watch without feeds pulling you
+        elsewhere. No autoplay and nothing unrelated to sway your attention.
+        When a video is worth keeping, turn it into a note, reprt or document:
       </SectionLead>
 
       <ul className="mt-12 grid gap-8 sm:grid-cols-3 sm:gap-6">
