@@ -39,11 +39,11 @@ export function OutcomesSection() {
             key={outcome.title}
             className="space-y-2 border-b p-6 sm:odd:border-r sm:nth-last-[-n+2]:border-b-0 max-sm:last:border-b-0"
           >
-            <h3 className="flex items-center gap-2 text-xs font-medium">
+            <h3 className="flex items-center gap-2 text-base font-medium">
               <span aria-hidden className="size-2 shrink-0 bg-brand" />
               {outcome.title}
             </h3>
-            <p className="pl-4 text-xs leading-relaxed text-muted-foreground">
+            <p className="pl-4 text-sm leading-relaxed text-muted-foreground">
               {outcome.description}
             </p>
           </li>

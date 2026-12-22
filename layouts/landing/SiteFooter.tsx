@@ -27,7 +27,7 @@ export function SiteFooter() {
       <div className="flex flex-wrap gap-x-20 gap-y-10 px-6 py-12 lg:px-8">
         <div className="space-y-3">
           <HushLogo />
-          <p className="text-[0.6875rem] leading-relaxed text-muted-foreground">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             Watch what you came for.
             <br />
             Then get back to your evening.
@@ -40,13 +40,13 @@ export function SiteFooter() {
             aria-label={group.heading}
             className="space-y-3"
           >
-            <h2 className="text-[0.6875rem] font-medium">{group.heading}</h2>
+            <h2 className="text-sm font-medium">{group.heading}</h2>
             <ul className="space-y-2">
               {group.links.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[0.6875rem] text-muted-foreground transition-colors hover:text-foreground"
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </Link>
@@ -57,7 +57,7 @@ export function SiteFooter() {
         ))}
       </div>
 
-      <div className="flex flex-wrap justify-between gap-2 border-t px-6 py-4 text-[0.625rem] text-muted-foreground lg:px-8">
+      <div className="flex flex-wrap justify-between gap-2 border-t px-6 py-4 text-xs text-muted-foreground lg:px-8">
         <p>© 2026 Hush · Not affiliated with YouTube or Google.</p>
         <p>Made quietly.</p>
       </div>

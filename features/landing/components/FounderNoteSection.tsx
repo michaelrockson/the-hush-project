@@ -33,14 +33,14 @@ function CoffeeCard() {
         </svg>
       </div>
       <div className="space-y-2 p-5">
-        <h3 className="text-sm font-medium">Buy me a coffee.</h3>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        <h3 className="text-base font-medium">Buy me a coffee.</h3>
+        <p className="text-sm leading-relaxed text-muted-foreground">
           Pays for search and note-making. Keeps Hush free and quiet for
           everyone.
         </p>
         <Link
           href={landingLinks.buyCoffee}
-          className="mt-4 flex h-9 items-center justify-center gap-1.5 rounded-md bg-brand text-xs font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:outline-none"
+          className="mt-4 flex h-9 items-center justify-center gap-1.5 rounded-md bg-brand text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:outline-none"
         >
           Buy a coffee
           <span aria-hidden>›</span>
@@ -60,13 +60,13 @@ export function FounderNoteSection() {
             watched other people build the things I kept meaning to start. So I
             built the version I wanted: search, answer, notes, done.
           </SectionLead>
-          <p className="mt-8 max-w-xl text-xs leading-relaxed text-muted-foreground">
+          <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted-foreground">
             Hush is free and staying that way. No ads, no ad tracking, no
             premium tier waiting around the corner. We only count basic usage,
             never what you watch, to keep Hush running. If it saves you an
             evening, a coffee keeps it running.
           </p>
-          <p className="mt-8 text-xs text-muted-foreground">
+          <p className="mt-8 text-sm text-muted-foreground">
             Michael Rockson Coffie
           </p>
         </div>

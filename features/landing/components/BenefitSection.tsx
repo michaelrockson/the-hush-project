@@ -75,13 +75,13 @@ function NoteFormatCard({ format }: { format: NoteFormat }) {
     <article>
       <div
         className={cn(
-          "flex aspect-8/5 flex-col justify-between p-4",
+          "flex aspect-4/3 flex-col justify-between p-4",
           format.panelClassName,
         )}
         style={format.showsGrid ? gridBackground : undefined}
       >
         <div className="flex items-start justify-between">
-          <span className="flex items-center gap-1.5 text-[0.625rem] font-medium tracking-[0.12em] uppercase">
+          <span className="flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] uppercase">
             <span aria-hidden className={cn("size-1.5", format.tagClassName)} />
             {format.label}
           </span>
@@ -103,8 +103,8 @@ function NoteFormatCard({ format }: { format: NoteFormat }) {
         </p>
       </div>
 
-      <h3 className="mt-3 text-xs font-medium">{format.caption}</h3>
-      <p className="mt-2 text-[0.6875rem] text-muted-foreground">
+      <h3 className="mt-3 text-sm font-medium">{format.caption}</h3>
+      <p className="mt-2 text-sm text-muted-foreground">
         {SAMPLE_VIDEO_TITLE}
       </p>
     </article>
