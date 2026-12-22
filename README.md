@@ -12,7 +12,7 @@ Hush is a portfolio project: a design and engineering demo, not a product for
 real users. It runs on free API limits and sample data, and it is not affiliated
 with YouTube or Google.
 
-**Designs:** [Hush designs canvas](#). It covers the brand, landing page,
+**Designs:** It covers the brand, landing page,
 sign-up, app, admin and a clickable prototype, in light and dark mode.
 
 ## Getting Started
@@ -178,22 +178,9 @@ Hush is a personal portfolio project, so it isn't looking for contributions.
 Issues and suggestions are welcome. If that changes, see `CONTRIBUTING.md` for
 the code of conduct and the process for submitting pull requests.
 
-## Versioning
-
-We use Semantic Versioning for versioning. For the versions available, see the
-[tags on this repository](<your-repo-url>/tags).
-
 ## Authors
 
 - Michael Rockson Coffie - Design and development
-
-See also the list of [contributors](<your-repo-url>/contributors) who
-participated in this project.
-
-## License
-
-This project is licensed under the [LICENSE NAME](LICENSE.md) - see
-[LICENSE.md](LICENSE.md) for details.
 
 ## Acknowledgments
 
