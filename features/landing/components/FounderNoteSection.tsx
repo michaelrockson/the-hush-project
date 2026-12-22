@@ -1,4 +1,10 @@
-import { landingSectionIds } from "@/features/landing/landing.links";
+import { Coffee } from "lucide-react";
+import { cn } from "cn";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  landingLinks,
+  landingSectionIds,
+} from "@/features/landing/landing.links";
 import {
   LandingSection,
   SectionLead,
@@ -22,8 +28,20 @@ export function FounderNoteSection() {
           you watch, to keep Hush running. If it saves you an evening, a coffee
           keeps it running.
         </p>
+        <a
+          href={landingLinks.buyMeACoffeePage}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            buttonVariants(),
+            "mt-6 bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600/40",
+          )}
+        >
+          <Coffee aria-hidden />
+          Buy me a coffee
+        </a>
         <p className="mt-8 text-sm text-muted-foreground">
-          Michael Rockson Coffie
+          A portfolio project by Michael Rockson Coffie.
         </p>
       </div>
     </LandingSection>

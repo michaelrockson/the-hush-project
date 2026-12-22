@@ -2,7 +2,7 @@
  * Every destination the landing page points at, in one place.
  * Routes that don't exist yet (search, auth, coffee, history, the footer's
  * project and contact pages) are placeholders to swap once those features land.
- * The LinkedIn and X values are placeholders too.
+ * The LinkedIn, X and Buy Me a Coffee values are placeholders too.
  */
 export const landingSectionIds = {
   loop: "the-loop",
@@ -18,6 +18,7 @@ export const landingLinks = {
   signIn: "/sign-in",
   signUp: "/sign-up",
   buyCoffee: `#${landingSectionIds.buyCoffee}`,
+  buyMeACoffeePage: "https://buymeacoffee.com/rocksoncodes",
   makeNote: `#${landingSectionIds.howItHelps}`,
   history: "/history",
   loop: `#${landingSectionIds.loop}`,

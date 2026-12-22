@@ -6,6 +6,7 @@ import {
 } from "@/features/landing/landing.links";
 import { ColorThemeToggle } from "./ColorThemeToggle";
 import { HushLogo } from "./HushLogo";
+import { LandingMobileMenu } from "./LandingMobileMenu";
 
 const navigationLinks = [
   { label: "The loop", href: `#${landingSectionIds.loop}` },
@@ -33,16 +34,19 @@ export function LandingNavBar() {
 
         <div className="ml-auto flex items-center gap-3">
           <ColorThemeToggle />
-          <Link
-            href={landingLinks.signIn}
-            className={buttonVariants({ variant: "ghost" })}
-          >
-            Sign in
-          </Link>
-          <Link href={landingLinks.signUp} className={buttonVariants()}>
-            Sign up with Google
-            <span aria-hidden>›</span>
-          </Link>
+          <div className="hidden items-center gap-3 md:flex">
+            <Link
+              href={landingLinks.signIn}
+              className={buttonVariants({ variant: "ghost" })}
+            >
+              Sign in
+            </Link>
+            <Link href={landingLinks.signUp} className={buttonVariants()}>
+              Sign up with Google
+              <span aria-hidden>›</span>
+            </Link>
+          </div>
+          <LandingMobileMenu navigationLinks={navigationLinks} />
         </div>
       </div>
     </header>
