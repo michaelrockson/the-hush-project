@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 import { landingLinks, landingSectionIds } from "@/features/landing/landing.links"
 import { ColorThemeToggle } from "./ColorThemeToggle"
 import { HushLogo } from "./HushLogo"
@@ -33,13 +32,13 @@ export function LandingNavBar() {
           <ColorThemeToggle />
           <Link
             href={landingLinks.signIn}
-            className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-xs")}
+            className={buttonVariants({ variant: "ghost" })}
           >
             Sign in
           </Link>
           <Link
             href={landingLinks.signUp}
-            className={cn(buttonVariants({ size: "sm" }), "text-xs")}
+            className={buttonVariants()}
           >
             Sign up with Google
             <span aria-hidden>›</span>

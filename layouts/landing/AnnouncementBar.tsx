@@ -7,7 +7,7 @@ export function AnnouncementBar() {
       <p>Hush is free and staying that way. No ads, no ad tracking, no premium tier.</p>
       <Link
         href={landingLinks.buyCoffee}
-        className="hidden shrink-0 rounded-md border border-border bg-background px-2 py-0.5 font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex"
+        className="hidden shrink-0 rounded-md border border-border bg-background px-3 py-1 text-[0.8125rem] font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex"
       >
         Buy me a coffee
       </Link>

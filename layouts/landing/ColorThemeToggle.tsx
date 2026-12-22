@@ -14,7 +14,7 @@ export function ColorThemeToggle() {
   return (
     <Button
       variant="ghost"
-      size="icon-sm"
+      size="icon"
       onClick={toggleColorTheme}
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
