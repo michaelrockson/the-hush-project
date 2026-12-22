@@ -95,9 +95,6 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-wrap items-start justify-between gap-6 border-t border-brand-foreground/20 pt-6">
           <div className="space-y-2">
             <p className="text-sm text-brand-foreground/85">
-              A portfolio project by Michael Rockson Coffie.
-            </p>
-            <p className="text-sm text-brand-foreground/85">
               © 2026 Hush. Not affiliated with YouTube or Google.
             </p>
           </div>
