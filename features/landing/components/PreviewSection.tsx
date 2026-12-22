@@ -71,7 +71,7 @@ export function PreviewSection() {
         Try a search
       </ChevronLink>
 
-      <ul className="mt-10 border-y text-xs">
+      <ul className="mt-10 border-y text-sm">
         {sampleResults.map((result) => (
           <li key={result.title} className="border-b last:border-b-0">
             <Link
@@ -80,7 +80,7 @@ export function PreviewSection() {
             >
               <span className="truncate">{result.title}</span>
               <span
-                className={`w-fit rounded-xs px-1.5 py-0.5 text-[0.625rem] font-medium ${matchBadges[result.match].className}`}
+                className={`w-fit rounded-xs px-1.5 py-0.5 text-xs font-medium ${matchBadges[result.match].className}`}
               >
                 {matchBadges[result.match].label}
               </span>
@@ -99,7 +99,7 @@ export function PreviewSection() {
         ))}
       </ul>
 
-      <p className="mt-6 text-[0.6875rem] text-muted-foreground">
+      <p className="mt-6 text-sm text-muted-foreground">
         Not here:{" "}
         <span className="line-through decoration-brand">
           {excludedFeedItems.join(", ")}

@@ -61,7 +61,7 @@ export function ChevronLink({
   return (
     <Link
       className={cn(
-        "inline-flex items-center gap-1 text-xs font-medium text-foreground underline-offset-4 hover:underline",
+        "inline-flex items-center gap-1 text-sm font-medium text-foreground underline-offset-4 hover:underline",
         className,
       )}
       {...props}

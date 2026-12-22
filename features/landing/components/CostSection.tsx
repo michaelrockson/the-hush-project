@@ -49,8 +49,8 @@ export function CostSection() {
             key={cost.title}
             className="space-y-2 border-b px-6 py-8 last:border-b-0 md:border-r md:border-b-0 md:last:border-r-0 lg:px-10"
           >
-            <h3 className="text-xs font-medium">{cost.title}</h3>
-            <p className="text-xs leading-relaxed text-muted-foreground">
+            <h3 className="text-base font-medium">{cost.title}</h3>
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {cost.description}
             </p>
           </li>

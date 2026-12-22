@@ -56,8 +56,8 @@ export function IllustrationSection() {
                 className="h-auto w-full"
               />
               <div className="flex flex-1 flex-col gap-2 px-6 pt-6 pb-8">
-                <h3 className="text-sm font-medium">{title}</h3>
-                <p className="text-xs leading-relaxed text-muted-foreground">
+                <h3 className="text-base font-medium">{title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   {description}
                 </p>
                 <ChevronLink href={href} className="mt-auto pt-8">

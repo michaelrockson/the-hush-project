@@ -21,7 +21,7 @@ function QuietSearchForm() {
       />
       <button
         type="submit"
-        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
       >
         Search quietly
         <span aria-hidden>›</span>
@@ -43,7 +43,7 @@ export function HeroSection() {
         .
       </h1>
 
-      <div className="mt-8 max-w-xl space-y-5 text-sm leading-relaxed text-muted-foreground">
+      <div className="mt-8 max-w-xl space-y-5 text-base leading-relaxed text-muted-foreground">
         <p>
           Hush is a quieter way to use YouTube. It finds the videos that answer
           your question, plus a few good ones on the same topic. When one is
