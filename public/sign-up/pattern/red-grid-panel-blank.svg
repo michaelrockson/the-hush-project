@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="900" viewBox="0 0 700 900"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0.5H24M0.5 0V24" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/></pattern></defs><rect width="700" height="900" fill="#D70015"/><rect width="700" height="900" fill="url(#grid)"/></svg>
