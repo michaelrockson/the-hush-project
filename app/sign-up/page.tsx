@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { AuthBrandPanel } from "@/features/auth/components/AuthBrandPanel";
-import { AuthMobileHeader } from "@/features/auth/components/AuthMobileHeader";
-import { DataUsageList } from "@/features/auth/components/DataUsageList";
-import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
-import { SignUpFooter } from "@/features/auth/components/SignUpFooter";
-import { SignUpIntro } from "@/features/auth/components/SignUpIntro";
+import {
+  AuthBrandPanel,
+  AuthMobileHeader,
+  DataUsageList,
+  GoogleSignInButton,
+  SignUpFooter,
+  SignUpIntro,
+} from "@/features/auth";
 import { SignUpLayout } from "@/layouts/signup/SignUpLayout";
 
 export const metadata: Metadata = {
