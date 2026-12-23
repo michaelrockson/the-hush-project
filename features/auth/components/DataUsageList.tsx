@@ -2,8 +2,7 @@ import { FileText, History, ShieldCheck, User } from "lucide-react";
 import { FieldSeparator } from "@/components/ui/field";
 import { Item, ItemContent, ItemGroup, ItemMedia } from "@/components/ui/item";
 
-const dataUsageItems = [
-  { icon: User, text: "Your name and email, to create your account." },
+const sharedDataUsageItems = [
   {
     icon: ShieldCheck,
     text: "Nothing from your YouTube history, subscriptions or Gmail.",
@@ -18,7 +17,20 @@ const dataUsageItems = [
   },
 ];
 
-export function DataUsageList({ className }: { className?: string }) {
+type DataUsageListProps = {
+  accountItemText: string;
+  className?: string;
+};
+
+export function DataUsageList({
+  accountItemText,
+  className,
+}: DataUsageListProps) {
+  const dataUsageItems = [
+    { icon: User, text: accountItemText },
+    ...sharedDataUsageItems,
+  ];
+
   return (
     <div className={className}>
       <FieldSeparator className="my-0 text-xs">What Hush uses</FieldSeparator>

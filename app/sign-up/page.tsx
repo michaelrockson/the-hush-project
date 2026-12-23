@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import {
   AuthBrandPanel,
+  AuthFooter,
+  AuthIntro,
   AuthMobileHeader,
   DataUsageList,
   GoogleSignInButton,
-  SignUpFooter,
-  SignUpIntro,
+  authLinks,
 } from "@/features/auth";
-import { SignUpLayout } from "@/layouts/signup/SignUpLayout";
+import { AuthLayout } from "@/layouts/auth/AuthLayout";
 
 export const metadata: Metadata = {
   title: "Create your account · Hush",
@@ -17,14 +18,25 @@ export const metadata: Metadata = {
 
 export default function SignUpPage() {
   return (
-    <SignUpLayout
+    <AuthLayout
       mobileHeader={<AuthMobileHeader />}
       brandPanel={<AuthBrandPanel />}
     >
-      <SignUpIntro />
+      <AuthIntro
+        title="Create your account"
+        description="Free, no ads. Sign in with Google to search and make notes."
+      />
       <GoogleSignInButton className="mt-6" />
-      <DataUsageList className="mt-7" />
-      <SignUpFooter className="mt-auto pt-12 lg:mt-8 lg:pt-0" />
-    </SignUpLayout>
+      <DataUsageList
+        accountItemText="Your name and email, to create your account."
+        className="mt-7"
+      />
+      <AuthFooter
+        prompt="Already have an account?"
+        linkLabel="Sign in"
+        href={authLinks.signIn}
+        className="mt-auto pt-12 lg:mt-8 lg:pt-0"
+      />
+    </AuthLayout>
   );
 }

@@ -1,17 +1,17 @@
 import { HushLogo } from "@/layouts/landing/HushLogo";
 
-type SignUpLayoutProps = {
+type AuthLayoutProps = {
   mobileHeader: React.ReactNode;
   brandPanel: React.ReactNode;
   children: React.ReactNode;
 };
 
 // Feature blocks come in as slots so layouts never import from features; the page composes.
-export function SignUpLayout({
+export function AuthLayout({
   mobileHeader,
   brandPanel,
   children,
-}: SignUpLayoutProps) {
+}: AuthLayoutProps) {
   return (
     <div className="flex min-h-dvh flex-1 flex-col bg-brand lg:grid lg:grid-cols-2 lg:bg-background xl:grid-cols-[minmax(0,1fr)_700px]">
       {mobileHeader}
