@@ -52,6 +52,7 @@ export function IllustrationSection() {
                 alt=""
                 width={300}
                 height={260}
+                loading="eager"
                 sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                 className="h-auto w-full"
               />

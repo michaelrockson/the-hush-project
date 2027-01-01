@@ -6,7 +6,7 @@ import {
   applyColorTheme,
   getActiveColorTheme,
   saveColorTheme,
-} from "@/lib/colorTheme";
+} from "@/lib/theme/colorTheme";
 
 export function ColorThemeToggle() {
   function toggleColorTheme() {
