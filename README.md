@@ -118,6 +118,11 @@ it first:
 DATABASE_URL="postgres://..." npx prisma migrate dev --config prisma7.config.ts
 ```
 
+On Vercel, the `vercel-build` script runs `prisma migrate deploy` before
+`next build`, so every deploy applies pending migrations to that environment's
+database. Production uses the `prod` database and previews use `staging`.
+Commit each migration with the schema change that needs it.
+
 ## Project structure
 
 ```text
@@ -165,6 +170,7 @@ styles/tokens/        Design tokens (colors.css, tokens.json)
 | ------------------------ | -------------------------------------------------- |
 | `npm run dev`            | Dev server on port 3000                            |
 | `npm run build`          | Production build                                   |
+| `npm run vercel-build`   | Vercel's build: apply migrations, then build       |
 | `npm run start`          | Serve the production build                         |
 | `npm run lint`           | ESLint                                             |
 | `npx tsc --noEmit`       | Type check                                         |
