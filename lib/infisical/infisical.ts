@@ -15,19 +15,7 @@ function getRequiredEnvVariable(name: string): string {
 }
 
 function resolveInfisicalEnvironment(): string {
-  if (process.env.ENVIRONMENT) {
-    return process.env.ENVIRONMENT;
-  }
-
-  if (process.env.VERCEL_ENV === "production") {
-    return "prod";
-  }
-
-  if (process.env.VERCEL_ENV === "preview") {
-    return "staging";
-  }
-
-  return "dev";
+  return process.env.ENVIRONMENT ?? "dev";
 }
 
 async function authenticateInfisicalClient(): Promise<void> {

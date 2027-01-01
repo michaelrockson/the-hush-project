@@ -23,7 +23,7 @@ itself (search and notes) does not exist yet.
 | Sign-in and sign-up pages | Built       | `/sign-in` and `/sign-up`, Google only in the UI                                                  |
 | Auth backend              | Built       | better-auth with a Prisma adapter, mounted at `/api/auth/*`                                       |
 | Database                  | Built       | Postgres through Prisma 7, with better-auth's `user`, `session`, `account`, `verification` tables |
-| Secrets                   | In progress | Loaded from Infisical at server start. This is the open branch `feature/setup-infisical-sdk`      |
+| Secrets                   | Built       | Infisical syncs to Vercel; local dev loads them from Infisical at server start                    |
 | Light and dark theme      | Built       | Follows a schedule (light 07:00 to 17:00) until the user overrides it                             |
 | Search (`/search`)        | Not started | The landing page links to it already                                                              |
 | Make notes (Gemini)       | Not started |                                                                                                   |
@@ -78,16 +78,23 @@ user yet.
 
 ### How secrets work
 
-`.env` only holds the Infisical credentials. Every other secret lives in
-Infisical and is loaded into `process.env` when the server starts:
+Every secret lives in Infisical. How it reaches the app depends on where the app
+runs:
 
-- [instrumentation.ts](instrumentation.ts) calls `loadInfisicalSecrets()` from
-  [lib/infisical/infisical.ts](lib/infisical/infisical.ts) in the Node runtime.
-- The Infisical environment comes from `ENVIRONMENT` if set. Otherwise it's
-  `prod` on Vercel production, `staging` on Vercel previews, and `dev`
-  everywhere else.
-- If the credentials are missing or wrong, the server fails at startup with an
-  Infisical error.
+- **On Vercel**, Infisical's Vercel secret sync pushes secrets into Vercel's
+  environment variables: `prod` to Production and `staging` to Preview. They're
+  there at build time and at runtime, and the app never calls Infisical.
+- **In local dev** (`npm run dev`), `.env` only holds the Infisical credentials.
+  [instrumentation.ts](instrumentation.ts) calls `loadInfisicalSecrets()` from
+  [lib/infisical/infisical.ts](lib/infisical/infisical.ts) at server start and
+  loads the secrets into `process.env`. The environment comes from
+  `ENVIRONMENT`, and defaults to `dev`. If the credentials are missing or wrong,
+  the server fails at startup with an Infisical error.
+- **`npm run build` and `npm run start` locally** don't load from Infisical.
+  Export the secrets in your shell first.
+
+To add or change a secret, edit it in Infisical. The sync updates Vercel, and
+the new value takes effect on the next deploy.
 
 The `dev` environment in Infisical should hold:
 
@@ -167,8 +174,8 @@ styles/tokens/        Design tokens (colors.css, tokens.json)
 
 Fix these, or at least know about them, before building on top:
 
-- [lib/auth/authClient.ts](lib/auth/authClient.ts) hard-codes
-  `baseURL: "http://localhost:3000"`, so sign-in will break anywhere else.
+- Google sign-in won't work on Vercel preview deploys. Each one gets a new URL,
+  and Google only accepts redirect URIs registered in advance.
 - [lib/auth/auth.ts](lib/auth/auth.ts) turns on email and password sign-in, but
   there's no UI for it. Decide whether to keep it.
 - Prisma migrations can't read secrets from Infisical (see [Database](#database)).
