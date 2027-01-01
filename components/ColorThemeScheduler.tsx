@@ -5,7 +5,7 @@ import {
   applyColorTheme,
   getNextScheduleChange,
   resolveColorTheme,
-} from "@/lib/colorTheme";
+} from "@/lib/theme/colorTheme";
 
 export function ColorThemeScheduler() {
   useEffect(() => {
