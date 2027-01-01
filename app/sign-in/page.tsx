@@ -5,7 +5,7 @@ import {
   AuthIntro,
   AuthMobileHeader,
   DataUsageList,
-  GoogleSignInButton,
+  GoogleAuthButton,
   authLinks,
 } from "@/features/auth";
 import { AuthLayout } from "@/layouts/auth/AuthLayout";
@@ -26,7 +26,7 @@ export default function SignInPage() {
         title="Sign in to your account"
         description="Welcome back. Continue with Google to pick up where you left off."
       />
-      <GoogleSignInButton className="mt-6" />
+      <GoogleAuthButton className="mt-6" />
       <DataUsageList
         accountItemText="Your name and email, to sign you in."
         className="mt-7"

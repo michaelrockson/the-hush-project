@@ -6,5 +6,4 @@ export const authLinks = {
   signUp: landingLinks.signUp,
   terms: landingLinks.terms,
   privacy: landingLinks.privacy,
-  googleSignIn: "/api/auth/google",
 } as const;
